@@ -22,6 +22,10 @@ It is meant as a first, honest look at what sits on a network you own or manage 
 
 > 📖 On the blog: https://www.shippauljobs.com/p/visitor-intel.html#spj-inventory
 
+## Where it fits
+
+Ship Asset Scanner answers **"what do I have?"** — the *Identify* step. It does **not** generate an SBOM or scan for vulnerabilities, secrets or misconfigurations. That is the next step, and mature open-source tools already do it well: once you know your assets and software, feed them to a supply-chain scanner such as [Trivy](https://github.com/aquasecurity/trivy), [Syft](https://github.com/anchore/syft) or [OSV-Scanner](https://github.com/google/osv-scanner). See the blog brief [*SBOMs reach the ship*](https://www.shippauljobs.com/2026/12/sboms-reach-ship-five-security-repos.html) for how these fit UR E26/E27 supply-chain defense.
+
 ## Download &amp; run
 
 | File | For | Run |
