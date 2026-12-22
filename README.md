@@ -2,9 +2,9 @@
 
 <img src="https://raw.githubusercontent.com/shippauljobs/.github/main/profile/assets/shippauljobs-crest.png" width="72" alt="ShipPaulJobs" />
 
-# ShipPaulJobs — Asset Inventory
+# ShipPaulJobs — Ship Asset Scanner
 
-**A small, read-only script that inventories _your own_ computer and the devices it already knows on the network. Runs locally — nothing is uploaded.**
+**A small, read-only script that scans _your own_ computer and the devices it already knows on the network. Runs locally — nothing is uploaded.**
 
 [![Maritime Tools](https://img.shields.io/badge/ShipPaulJobs-Maritime%20Tools-154f7a?style=flat-square)](https://www.shippauljobs.com/p/maritime-tools.html)
 [![Docs](https://img.shields.io/badge/Docs-shippauljobs.com-1a9e82?style=flat-square)](https://www.shippauljobs.com/p/visitor-intel.html#spj-inventory)
