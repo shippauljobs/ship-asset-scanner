@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ship Asset Scanner — ShipPaulJobs</title>
+<meta name="description" content="A small, read-only script that lists the software and devices on your own computer and network. Runs locally — nothing is uploaded. Free, from ShipPaulJobs Maritime Tools." />
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/MaritimeCyber/General@main/Asset/img/tools/tool-asset-inventory.png" />
+<!--
+  ShipPaulJobs - Ship Asset Scanner landing page (GitHub Pages).
+  Explains WHAT THE TOOL ACCESSES (reads vs never), how to download/run/verify,
+  and where it fits (step 1 of 3: Scanner -> Vulnerability Analyzer).
+  Blog design system: navy #0a2342 / teal #1a9e82, Inter, numbered sections.
+  Download links are same-origin (served by Pages from the repo) so `download` forces a save.
+-->
+<style>
+  :root{ --navy:#0a2342; --blue:#154f7a; --teal:#1a9e82; --teal2:#2dd4bf; --ink:#1f2d3d; --muted:#5a7a99; --line:#d8e4ef; }
+  *{box-sizing:border-box}
+  body{font:15px/1.65 Inter,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);margin:0;background:#f4f7fb}
+  .wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  a{color:var(--blue)}
+
+  .vhdr{position:relative;overflow:hidden;background:linear-gradient(135deg,#0a2342,#154f7a 55%,#1a9e82);border-radius:16px;padding:22px 24px;color:#fff;margin-bottom:18px}
+  .vhdr::after{content:'';position:absolute;right:-50px;top:-50px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .vhdr-top{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
+  .vhdr img{width:48px;height:48px;border-radius:12px;background:#0a2342;box-shadow:0 0 0 2px rgba(94,234,212,.5)}
+  .vhdr h1{margin:0;font-size:22px;font-weight:800;letter-spacing:.2px}
+  .vhdr .tag{font-size:12px;color:#bfe3d6;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+  .vhdr p{margin:11px 0 0;color:#d7e8f5;font-size:14px;max-width:62ch;position:relative;z-index:1}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;position:relative;z-index:1}
+  .chip{background:rgba(26,158,130,.22);border:1px solid rgba(94,234,212,.42);color:#d7fff4;border-radius:20px;padding:3px 11px;font-size:12px;font-weight:600}
+
+  .sec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 19px;margin-bottom:16px}
+  .sec-h{display:flex;align-items:center;gap:10px;margin:0 0 11px}
+  .sec-h b{width:27px;height:27px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;flex-shrink:0}
+  .sec-h span{font-size:16.5px;font-weight:800;color:var(--navy)}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 13px}
+
+  .plain{background:#eef6f3;border-left:4px solid var(--teal);border-radius:8px;padding:12px 15px;margin:0 0 14px;font-size:14px}
+  .plain b{color:#0a5c47}
+
+  .flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:4px}
+  .flow .step{flex:1;min-width:150px;background:#fbfdff;border:1px solid var(--line);border-radius:11px;padding:12px 13px}
+  .flow .step .k{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;font-weight:800;margin-bottom:7px}
+  .flow .step h4{margin:0 0 3px;font-size:14px;color:var(--navy)}
+  .flow .step p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .flow .step a{font-weight:700}
+  .flow .arr{display:flex;align-items:center;color:var(--teal);font-weight:800;font-size:18px}
+  @media(max-width:620px){ .flow .arr{display:none} .flow .step{min-width:100%} }
+  .youhere{display:inline-block;background:var(--teal);color:#fff;font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 6px;margin-left:5px;vertical-align:1px;letter-spacing:.3px}
+
+  /* download cards */
+  .dls{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:4px}
+  @media(max-width:620px){ .dls{grid-template-columns:1fr} }
+  .dl{border:1px solid var(--line);border-radius:11px;padding:13px 14px;background:#fbfdff}
+  .dl h4{margin:0 0 3px;font-size:14px;color:var(--navy)}
+  .dl .plat{font-size:12px;color:var(--muted);margin-bottom:9px}
+  .dl a.btn{display:inline-block;background:var(--navy);color:#fff;font-weight:700;border-radius:8px;padding:8px 13px;text-decoration:none;font-size:13.5px}
+  .dl a.btn:hover{background:var(--blue)}
+  .dl .run{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .dl .run code{background:#eef3f8;padding:1px 5px;border-radius:4px}
+
+  /* reads / never two-up */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:4px}
+  @media(max-width:620px){ .cols{grid-template-columns:1fr} }
+  .colbox{border-radius:11px;padding:13px 15px}
+  .reads{background:#eef6f3;border:1px solid rgba(26,158,130,.3)}
+  .never{background:#f6f9fc;border:1px solid var(--line)}
+  .colbox h4{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:7px}
+  .reads h4{color:#0a5c47}.never h4{color:var(--navy)}
+  .colbox ul{margin:0;padding-left:18px;font-size:13px}
+  .colbox li{margin:4px 0}
+
+  .warn{background:#fff8f0;border-left:4px solid #e67e22;padding:10px 13px;border-radius:8px;font-size:13px;margin-top:13px;color:#8a4b00}
+  code{background:#eef3f8;padding:1px 5px;border-radius:4px;font-size:.92em}
+  .cmd{background:#0a2342;color:#d7e8ff;border-radius:7px;padding:10px 12px;margin:8px 0;font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-x:auto}
+  details.fmt{border:1px solid var(--line);border-radius:9px;padding:10px 13px;margin-top:10px;background:#fbfdff}
+  details.fmt>summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+  .opt{font-size:13px;margin:7px 0}
+  .opt code{font-weight:700}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="vhdr">
+    <div class="vhdr-top">
+      <img src="https://cdn.jsdelivr.net/gh/MaritimeCyber/General@main/Asset/img/tools/tool-asset-inventory.png" alt="Ship Asset Scanner" onerror="this.style.display='none'" />
+      <div>
+        <div class="tag">ShipPaulJobs · Maritime Tools</div>
+        <h1>Ship Asset Scanner</h1>
+      </div>
+    </div>
+    <p>A small, <b>read-only</b> script that lists the software on <i>your own</i> computer and the devices it already knows on your network — so you finally have an honest answer to <b>&ldquo;what do I have?&rdquo;</b> It runs locally and the report stays on your machine.</p>
+    <div class="chips">
+      <span class="chip">Free</span>
+      <span class="chip">Read-only</span>
+      <span class="chip">Runs locally</span>
+      <span class="chip">Nothing uploaded</span>
+    </div>
+  </div>
+
+  <!-- 1. what this does -->
+  <div class="sec">
+    <div class="sec-h"><b>1</b><span>What this does</span></div>
+    <div class="plain">
+      <b>In plain terms:</b> you can&rsquo;t protect what you don&rsquo;t know you have. This script takes a quick, honest inventory of one computer and the network around it — the operating system, security settings, network adapters, nearby devices and installed software — and writes it to a tidy report (HTML + CSV) on your desktop. It is the first step of ship-cyber and IT hygiene: the <b>Identify</b> function of the <a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener">NIST CSF</a>, and the asset list behind <a href="https://www.shippauljobs.com/p/compliance.html" target="_blank" rel="noopener">IACS UR&nbsp;E26/E27</a>.
+    </div>
+    <p class="lead" style="margin-bottom:10px">It&rsquo;s one of three free ShipPaulJobs tools — know what you have, then find out whether it&rsquo;s safe:</p>
+    <div class="flow">
+      <div class="step">
+        <span class="k">1</span>
+        <h4>Ship Asset Scanner<span class="youhere">YOU ARE HERE</span></h4>
+        <p>Lists your software &amp; devices, saves a report. <i>What do I have?</i></p>
+      </div>
+      <div class="arr">&rarr;</div>
+      <div class="step">
+        <span class="k">2</span>
+        <h4><a href="https://shippauljobs.github.io/ship-vulnerability-analyzer/web/" target="_blank" rel="noopener">Ship Vulnerability Analyzer</a></h4>
+        <p>Drop that report in; it checks each item against OSV. <i>Is any of it unsafe?</i></p>
+      </div>
+      <div class="arr">&rarr;</div>
+      <div class="step">
+        <span class="k">3</span>
+        <h4>Fix list</h4>
+        <p>A colour-coded list of what to update or replace first. <i>What do I do?</i></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. what it reads / never -->
+  <div class="sec">
+    <div class="sec-h"><b>2</b><span>What it reads — and what it never does</span></div>
+    <p class="lead">So you can run it with confidence, here is exactly what the script touches. It only <i>reads</i> — it changes nothing, installs nothing, and sends nothing anywhere.</p>
+    <div class="cols">
+      <div class="colbox reads">
+        <h4>✔ It reads</h4>
+        <ul>
+          <li>OS name &amp; version, device model</li>
+          <li>CPU, memory, disk space</li>
+          <li>Security settings — disk encryption, firewall, antivirus, remote access, pending updates</li>
+          <li>Network adapters, gateway &amp; DNS</li>
+          <li>The neighbour (ARP) table — devices already seen on the network</li>
+          <li>Installed software &amp; versions</li>
+        </ul>
+      </div>
+      <div class="colbox never">
+        <h4>✘ It never</h4>
+        <ul>
+          <li>Port-scans other devices</li>
+          <li>Logs in to anything</li>
+          <li>Changes any setting</li>
+          <li>Installs anything</li>
+          <li>Uploads or phones home</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn">⚠ The report lists addresses and software that would help an attacker plan — <b>keep it private</b>. The optional network sweep (<code>--sweep</code>) actively pings the local network, so use it only on networks you own or manage; on a company or ship network, ask IT first.</div>
+  </div>
+
+  <!-- 3. download & run -->
+  <div class="sec">
+    <div class="sec-h"><b>3</b><span>Download &amp; run</span></div>
+    <p class="lead">Pick the file for your system, then run it. The report opens by itself when it&rsquo;s done.</p>
+    <div class="dls">
+      <div class="dl">
+        <h4>macOS</h4>
+        <div class="plat">double-click bundle</div>
+        <a class="btn" href="SPJ-Asset-Inventory-mac.zip" download>Download .zip</a>
+        <div class="run">Unzip, double-click <code>SPJ&nbsp;Asset&nbsp;Inventory.command</code>. First time: System&nbsp;Settings › Privacy&nbsp;&amp;&nbsp;Security › <b>Open&nbsp;Anyway</b>.</div>
+      </div>
+      <div class="dl">
+        <h4>Windows 10 / 11</h4>
+        <div class="plat">double-click</div>
+        <a class="btn" href="SPJ-Asset-Inventory.cmd" download>Download .cmd</a>
+        <div class="run">Double-click. First time: <b>More&nbsp;info › Run&nbsp;anyway</b>.</div>
+      </div>
+      <div class="dl">
+        <h4>macOS / Linux</h4>
+        <div class="plat">shell script</div>
+        <a class="btn" href="spj-inventory.sh" download>Download .sh</a>
+        <div class="run"><code>bash spj-inventory.sh</code></div>
+      </div>
+      <div class="dl">
+        <h4>Windows PowerShell</h4>
+        <div class="plat">PowerShell 5.1+</div>
+        <a class="btn" href="spj-inventory.ps1" download>Download .ps1</a>
+        <div class="run"><code>powershell -ExecutionPolicy Bypass -File .\spj-inventory.ps1</code></div>
+      </div>
+    </div>
+
+    <details class="fmt">
+      <summary>Options</summary>
+      <p class="opt"><code>--sweep</code> / <code>-Sweep</code> — ping the local /24 first to find quiet devices. <b>Only on networks you own or manage.</b></p>
+      <p class="opt"><code>--out DIR</code> / <code>-Out DIR</code> — set the report folder (default: Desktop).</p>
+      <p class="opt"><code>--no-open</code> / <code>-NoOpen</code> — don&rsquo;t open the report when it&rsquo;s done.</p>
+    </details>
+
+    <details class="fmt">
+      <summary>Verify before running (SHA-256)</summary>
+      <div class="cmd">82f4161655758a00137fd952b3f12ade1ea7e9bb9fe72e0417f6e43042880a84  spj-inventory.sh
+1b470cd6ff54ccccac48ffd7726dd5cfc4d451af0fb17b65bab8df1b0b800489  spj-inventory.ps1
+c9b1c8b2d87452d41418fa6d6737a73a8dd69b7a2c66f4ebb706b1a1f9ac25bb  SPJ-Asset-Inventory.cmd
+ddbb822ff2a35a945ba30dcb3f7dda299ffd9bf3039bdab334742d5e9c34d188  SPJ-Asset-Inventory-mac.zip</div>
+      <p class="opt">macOS / Linux: <code>shasum -a 256 spj-inventory.sh</code> &nbsp;·&nbsp; Windows: <code>certutil -hashfile spj-inventory.ps1 SHA256</code></p>
+      <p class="opt">The script is short and plain-text — you&rsquo;re encouraged to <a href="https://github.com/shippauljobs/ship-asset-scanner/blob/main/spj-inventory.sh" target="_blank" rel="noopener">read it on GitHub</a> before you run it.</p>
+    </details>
+  </div>
+
+  <!-- 4. next -->
+  <div class="sec">
+    <div class="sec-h"><b>4</b><span>What to do with the report</span></div>
+    <p class="lead">The scanner answers <i>what do I have?</i> — it does <b>not</b> judge whether any of it is safe. That&rsquo;s the next step:</p>
+    <ul style="margin:0;padding-left:20px">
+      <li><b>Check it for known vulnerabilities</b> — drop the report&rsquo;s CSV straight into the free <a href="https://shippauljobs.github.io/ship-vulnerability-analyzer/web/" target="_blank" rel="noopener">Ship&nbsp;Vulnerability&nbsp;Analyzer</a>. It reads the installed-software list, checks Linux packages against the public OSV database, and is honest about what it couldn&rsquo;t check.</li>
+      <li><b>Go deeper</b> — for SBOMs, secrets and misconfiguration, feed your assets to mature open-source scanners such as <a href="https://github.com/aquasecurity/trivy" target="_blank" rel="noopener">Trivy</a>, <a href="https://github.com/anchore/syft" target="_blank" rel="noopener">Syft</a> or <a href="https://github.com/google/osv-scanner" target="_blank" rel="noopener">OSV-Scanner</a>.</li>
+      <li><b>Read the background</b> — the walk-through on the blog: <a href="https://www.shippauljobs.com/p/visitor-intel.html#spj-inventory" target="_blank" rel="noopener">What the open internet already sees &rarr; your own asset inventory</a>, and the brief <a href="https://www.shippauljobs.com/2026/12/sboms-reach-ship-five-security-repos.html" target="_blank" rel="noopener"><i>SBOMs reach the ship</i></a> on how these fit UR&nbsp;E26/E27.</li>
+    </ul>
+  </div>
+
+  <footer>Part of <a href="https://github.com/shippauljobs">ShipPaulJobs &middot; Maritime Tools</a> &middot;
+  <a href="https://github.com/shippauljobs/ship-asset-scanner">source on GitHub</a> &middot;
+  <a href="https://www.shippauljobs.com/">shippauljobs.com</a></footer>
+</div>
+</body>
+</html>
