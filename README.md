@@ -6,9 +6,11 @@
 
 **A small, read-only script that scans _your own_ computer and the devices it already knows on the network. Runs locally — nothing is uploaded.**
 
+[![Download page](https://img.shields.io/badge/▶_Download_&_docs-1a9e82?style=flat-square)](https://shippauljobs.github.io/ship-asset-scanner/)
 [![Maritime Tools](https://img.shields.io/badge/ShipPaulJobs-Maritime%20Tools-154f7a?style=flat-square)](https://www.shippauljobs.com/p/maritime-tools.html)
-[![Docs](https://img.shields.io/badge/Docs-shippauljobs.com-1a9e82?style=flat-square)](https://www.shippauljobs.com/p/visitor-intel.html#spj-inventory)
 [![Version](https://img.shields.io/badge/version-1.0-0a2342?style=flat-square)](https://www.shippauljobs.com/p/maritime-tools.html#mit-rel)
+
+**▶ Download, verify and run it from the [Ship Asset Scanner page](https://shippauljobs.github.io/ship-asset-scanner/).** Then check the report for known vulnerabilities with the [Ship Vulnerability Analyzer](https://shippauljobs.github.io/ship-vulnerability-analyzer/web/).
 
 </div>
 
