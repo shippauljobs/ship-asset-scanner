@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/shippauljobs/.github/main/profile/assets/shippauljobs-crest.png" width="72" alt="ShipPaulJobs" />
 
-# ShipPaulJobs — Ship Asset Scanner
+# ShipPaulJobs — Asset Scanner
 
 **A small, read-only script that scans _your own_ computer and the devices it already knows on the network. Runs locally — nothing is uploaded.**
 
@@ -10,7 +10,7 @@
 [![Maritime Tools](https://img.shields.io/badge/ShipPaulJobs-Maritime%20Tools-154f7a?style=flat-square)](https://www.shippauljobs.com/p/maritime-tools.html)
 [![Version](https://img.shields.io/badge/version-1.0-0a2342?style=flat-square)](https://www.shippauljobs.com/p/maritime-tools.html#mit-rel)
 
-**▶ Download, verify and run it from the [Ship Asset Scanner page](https://shippauljobs.github.io/ship-asset-scanner/).** Then check the report for known vulnerabilities with the [Ship Vulnerability Analyzer](https://shippauljobs.github.io/ship-vulnerability-analyzer/web/).
+**▶ Download, verify and run it from the [Asset Scanner page](https://shippauljobs.github.io/ship-asset-scanner/).** Then check the report for known vulnerabilities with the [Asset Vulnerability Analyzer](https://shippauljobs.github.io/ship-vulnerability-analyzer/web/).
 
 </div>
 
@@ -26,7 +26,7 @@ It is meant as a first, honest look at what sits on a network you own or manage 
 
 ## Where it fits
 
-Ship Asset Scanner answers **"what do I have?"** — the *Identify* step. It does **not** generate an SBOM or scan for vulnerabilities, secrets or misconfigurations. That is the next step, and mature open-source tools already do it well: once you know your assets and software, feed them to a supply-chain scanner such as [Trivy](https://github.com/aquasecurity/trivy), [Syft](https://github.com/anchore/syft) or [OSV-Scanner](https://github.com/google/osv-scanner). See the blog brief [*SBOMs reach the ship*](https://www.shippauljobs.com/2026/12/sboms-reach-ship-five-security-repos.html) for how these fit UR E26/E27 supply-chain defense.
+Asset Scanner answers **"what do I have?"** — the *Identify* step. It does **not** generate an SBOM or scan for vulnerabilities, secrets or misconfigurations. That is the next step, and mature open-source tools already do it well: once you know your assets and software, feed them to a supply-chain scanner such as [Trivy](https://github.com/aquasecurity/trivy), [Syft](https://github.com/anchore/syft) or [OSV-Scanner](https://github.com/google/osv-scanner). See the blog brief [*SBOMs reach the ship*](https://www.shippauljobs.com/2026/12/sboms-reach-ship-five-security-repos.html) for how these fit UR E26/E27 supply-chain defense.
 
 ## Download &amp; run
 
