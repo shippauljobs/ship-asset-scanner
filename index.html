@@ -110,10 +110,8 @@
   #spj-lang{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:5px 10px;line-height:1}
   #spj-lang:hover{border-color:var(--teal)}
   #spj-lang>svg{width:15px;height:15px;fill:var(--muted);flex:0 0 auto}
-  #google_translate_element{display:inline-block}
-  .goog-te-gadget{font-family:inherit!important;font-size:0!important;color:transparent!important}
-  .goog-te-gadget span,.goog-te-gadget a,.goog-logo-link{display:none!important}
-  .goog-te-combo{border:0!important;background:transparent!important;color:var(--navy)!important;font-weight:700!important;font-size:12.5px!important;font-family:inherit!important;cursor:pointer;outline:none;margin:0!important;padding:0!important;max-width:150px}
+  #spj-lang-pick{border:0;background:transparent;color:var(--navy);font-weight:700;font-size:12.5px;font-family:inherit;cursor:pointer;outline:none;max-width:160px;-webkit-appearance:none;appearance:none;padding-right:2px}
+  #google_translate_element{display:none!important}
   .goog-te-banner-frame,.skiptranslate>iframe,iframe.goog-te-banner-frame{display:none!important}
   body{top:0!important}
   #goog-gt-tt,.goog-te-balloon-frame{display:none!important}
@@ -131,7 +129,35 @@
     <div class="links">
       <span id="spj-lang" title="Translate this page / 이 페이지 번역" translate="no">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a7.86 7.86 0 010-4h3.38a16.6 16.6 0 000 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 015.07 16zm2.95-8H5.07a7.99 7.99 0 014.33-3.56A15.65 15.65 0 008.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66a14.68 14.68 0 010-4h4.68a14.68 14.68 0 010 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a7.99 7.99 0 01-4.33 3.56zM16.36 14a16.6 16.6 0 000-4h3.38a7.86 7.86 0 010 4h-3.38z"/></svg>
-        <span id="google_translate_element"></span>
+        <select id="spj-lang-pick" aria-label="Translate this page">
+          <option value="">Language</option>
+          <option value="en">English</option>
+          <option value="ko">한국어</option>
+          <option value="zh-CN">中文 (简体)</option>
+          <option value="zh-TW">中文 (繁體)</option>
+          <option value="ja">日本語</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+          <option value="ru">Русский</option>
+          <option value="ar">العربية</option>
+          <option value="hi">हिन्दी</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="ms">Bahasa Melayu</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="th">ไทย</option>
+          <option value="tr">Türkçe</option>
+          <option value="it">Italiano</option>
+          <option value="nl">Nederlands</option>
+          <option value="pl">Polski</option>
+          <option value="uk">Українська</option>
+          <option value="el">Ελληνικά</option>
+          <option value="fil">Filipino</option>
+          <option value="bn">বাংলা</option>
+          <option value="fa">فارسی</option>
+        </select>
+        <span id="google_translate_element" aria-hidden="true"></span>
       </span>
       <a href="https://www.shippauljobs.com/p/maritime-tools.html" rel="noopener">Maritime Tools</a>
       <a href="https://shippauljobs.github.io/ship-vulnerability-analyzer/web/" rel="noopener">Vulnerability Analyzer</a>
@@ -280,17 +306,51 @@ ddbb822ff2a35a945ba30dcb3f7dda299ffd9bf3039bdab334742d5e9c34d188  SPJ-Asset-Inve
   <a href="https://www.shippauljobs.com/">shippauljobs.com</a></footer>
 </div>
 
-<!-- Page translation: Google website translator. English default; stays English
-     until a visitor picks a language from the selector at the top. -->
+<!-- Page translation: loads Google's website translator ONLY after the visitor
+     first picks a language, so there is no external call on page load (privacy).
+     English is the default; same engine as the ShipPaulJobs blog's gadget. -->
 <script>
-function spjTranslateInit(){
-  new google.translate.TranslateElement({
-    pageLanguage:'en',
-    includedLanguages:'en,ko,zh-CN,zh-TW,ja,es,fr,de,pt,ru,ar,hi,id,ms,vi,th,tr,it,nl,pl,uk,el,fil,bn,fa',
-    autoDisplay:false
-  },'google_translate_element');
-}
+(function(){
+  var LANGS='en,ko,zh-CN,zh-TW,ja,es,fr,de,pt,ru,ar,hi,id,ms,vi,th,tr,it,nl,pl,uk,el,fil,bn,fa';
+  var pick=document.getElementById('spj-lang-pick');
+  if(!pick) return;
+  var loaded=false, pending=null;
+  function combo(){ return document.querySelector('.goog-te-combo'); }
+  function curTarget(){ var m=document.cookie.match(/(?:^|;\s*)googtrans=\/[^\/]*\/([^;]+)/); return m?decodeURIComponent(m[1]):''; }
+  function apply(lang){
+    var c=combo();
+    if(c){ c.value=lang; c.dispatchEvent(new Event('change')); }
+    else { pending=lang; setTimeout(function(){ apply(pending); }, 250); }
+  }
+  window.spjTranslateInit=function(){
+    new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:LANGS,autoDisplay:false},'google_translate_element');
+    if(pending!=null) apply(pending);
+  };
+  function loadGoogle(){
+    if(loaded) return; loaded=true;
+    var s=document.createElement('script');
+    s.src='https://translate.google.com/translate_a/element.js?cb=spjTranslateInit';
+    s.async=true; document.body.appendChild(s);
+  }
+  function resetToEnglish(){
+    var h=location.hostname, exp='; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+    document.cookie='googtrans='+exp;
+    document.cookie='googtrans='+exp+'; domain='+h;
+    document.cookie='googtrans='+exp+'; domain=.'+h;
+    location.reload();
+  }
+  pick.addEventListener('change',function(){
+    var lang=pick.value;
+    if(!lang) return;
+    if(lang==='en'){ resetToEnglish(); return; }
+    loadGoogle(); apply(lang);
+  });
+  var t=curTarget();
+  if(t && t!=='en'){
+    if([].some.call(pick.options,function(o){return o.value===t;})) pick.value=t;
+    loadGoogle(); apply(t);
+  }
+})();
 </script>
-<script src="https://translate.google.com/translate_a/element.js?cb=spjTranslateInit" async></script>
 </body>
 </html>
